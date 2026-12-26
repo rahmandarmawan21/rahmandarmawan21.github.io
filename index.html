@@ -93,6 +93,7 @@ main{max-width:1040px}
 .matrix{grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 }
 .stats{padding:0;margin:12px 0}
+.job.run:before,.badge.busy:before,.stats b.busy:before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:50%;border:3px solid #f1fa8c40;border-top-color:var(--yellow);border-right-color:var(--yellow);animation:spin .8s linear infinite}
 </style>
 </head>
 <body>
@@ -182,13 +183,13 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
     for(let i=0;i<nodes.length;i++){
       const e=i&&edges[i-1];
       if(e){e.classList.add('busy');e.classList.remove('off');await wait(500)}
-      nodes[i].classList.replace('wait','run');await wait(600);nodes[i].classList.remove('run');if(e)e.classList.remove('busy');
+      nodes[i].classList.replace('wait','run');await wait(1400);nodes[i].classList.remove('run');if(e)e.classList.remove('busy');
     }
   },{threshold:.2}).observe(P);
 }
 const badge=document.querySelector('#summary .badge'),stat=document.querySelector('.stats b');
 badge.classList.add('busy');stat.classList.add('busy');
-badge.textContent='◌ Running pipeline…';stat.textContent='◌ Running';
+badge.textContent='Running pipeline…';stat.textContent='Running';
 setTimeout(()=>{badge.classList.remove('busy');stat.classList.remove('busy');badge.textContent='✓ All checks passed · open to work';stat.textContent='✓ Passed'},2500);
 $('theme').onclick=()=>document.documentElement.classList.toggle('light');
 Object.entries({

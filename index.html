@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M Rahman Darmawan - QA Automation Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Fira+Code&display=swap');
+:root{--bg:#282a36;--panel:#21222c;--line:#44475a;--fg:#f8f8f2;--dim:#a4add3;--pink:#ff79c6;--purple:#bd93f9;--green:#50fa7b;--cyan:#8be9fd;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 Inter,system-ui,sans-serif}
+.mono,header,.log,.who{font-family:'Fira Code',monospace;font-size:13px}
+a{color:var(--cyan);text-decoration:none}
+header{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 16px}
+header nav a{margin-right:12px;color:var(--dim)}
+main{max-width:880px;margin:auto;padding:24px 16px}
+section{padding:28px 0;scroll-margin-top:70px}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.15;margin:8px 0}
+h2{font-size:22px;margin-bottom:4px}
+h3{font-size:15px}
+.dim{color:var(--dim)}
+.ok{color:var(--green)}
+.hero{display:flex;flex-wrap:wrap-reverse;gap:24px;justify-content:space-between}
+.hero>div{flex:1 1 300px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.who{width:200px;align-self:flex-start}
+.who img{width:100%;border-radius:6px}
+.btn{display:inline-block;font:inherit;cursor:pointer;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:14px 6px 0 0}
+.go{background:var(--green);border-color:var(--green);color:var(--bg);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stats b{display:block;font-size:18px}
+.pipe{display:flex;gap:28px;overflow-x:auto;padding:16px}
+.stage{min-width:150px;position:relative}
+.stage+.stage:before{content:"";position:absolute;left:-28px;top:52px;width:28px;border-top:2px solid var(--line)}
+.stage button{display:block;width:100%;text-align:left;margin:8px 0 0}
+.stage button:before{content:"✓ ";color:var(--green)}
+details{margin-top:10px;scroll-margin-top:80px}
+summary{cursor:pointer}
+.log{list-style:none;counter-reset:n;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.log li{counter-increment:n;display:flex;gap:12px}
+.log li:before{content:counter(n);color:var(--dim);min-width:16px}
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.matrix span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin:8px 4px 0 0;font-size:13px}
+footer{color:var(--dim);border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+.who{width:auto;display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.who img{width:110px;height:110px;object-fit:cover}
+.who dl{flex:1;display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.who dt{color:var(--dim)}.who dd{text-align:right;overflow-wrap:anywhere}
+.badge{display:inline-block;color:var(--green);background:#50fa7b1f;border-radius:20px;padding:6px 14px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stats div{background:var(--panel);padding:14px}
+.pipe{display:block;padding:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.job{text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.job:before{content:"✓ ";color:var(--green)}
+.job small{display:block;color:var(--dim)}
+.job.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.pipe svg{display:block;width:100%;height:30px;fill:none;stroke:var(--green);stroke-width:2}
+#logs{margin:14px -14px -14px;border-top:1px solid var(--line);padding:14px}
+details.card{margin-top:8px}
+.matrix{grid-template-columns:1fr;gap:0}
+.matrix span:before{content:"✓ ";color:var(--green)}
+.matrix span{border-radius:6px}
+summary small{float:right;color:var(--dim)}
+:root.light{--bg:#f8f8f2;--panel:#fff;--line:#d6d6e0;--fg:#282a36;--dim:#5b628a;--pink:#a3144d;--purple:#644ac9;--green:#14710a;--cyan:#036a96;color-scheme:light}
+.row{gap:32px;position:relative}
+.side{position:absolute;left:calc(50% - 16px);width:32px;top:calc(50% - 6px);height:12px;background:var(--green);clip-path:polygon(0 5px,24px 5px,24px 0,32px 6px,24px 12px,24px 7px,0 7px)}
+.tip{display:block;position:relative;width:12px;height:8px;margin:-8px 0 0 calc(24% - 6px);background:var(--green);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pipe svg{clip-path:inset(0 0 0 0);transition:clip-path .5s linear}
+.pipe svg.off{clip-path:inset(0 0 100% 0)}
+.side{transition:opacity .2s,transform .5s linear;transform-origin:left}
+.side.off{transform:scaleX(0)}
+.tip{transition:opacity .2s .4s}.tip.off,.side.off{opacity:0}
+.job.wait:before{content:"○ ";color:var(--dim)}
+.job.run:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border:2px solid #f1fa8c;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.pipe *,.job:before{transition:none!important;animation:none!important}}
+.side{left:calc(50% - 15px);width:30px;clip-path:polygon(0 5px,22px 5px,22px 1px,30px 6px,22px 11px,22px 7px,0 7px)}
+.pipe svg{height:34px;overflow:visible}
+.pipe svg polygon{fill:var(--green);stroke:none}
+.pipe svg.busy{stroke:var(--yellow)}.pipe svg.busy polygon{fill:var(--yellow)}.side.busy{background:var(--yellow)}
+.job.run{border-color:var(--yellow)}
+.badge.busy,.stats b.busy,.stats b.busy span{color:var(--yellow)}.badge.busy{background:#f1fa8c1f}
+:root{--yellow:#f1fa8c}:root.light{--yellow:#846e15}
+@media(min-width:900px){
+main{max-width:1040px}
+#summary{display:grid;grid-template-columns:1fr 260px;column-gap:48px;align-content:start;justify-items:start}
+#summary>*{grid-column:1}
+#summary>.who{grid-column:2;grid-row:1/span 7;align-self:start;justify-self:stretch;flex-direction:column;margin:0}
+.who img{width:110px;height:110px}.who dl{width:100%}
+.stats{grid-template-columns:repeat(4,1fr)}
+.matrix{grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+}
+.stats{padding:0;margin:12px 0}
+</style>
+</head>
+<body>
+<header><a href="#summary">rahmandarmawan21 / <b>career</b></a><nav><a href="#summary">Summary</a><a href="#pipeline">Pipeline</a><a href="#matrix">Matrix</a><a href="#deploy">Deploy</a><button id="theme" style="padding:0 8px;background:none;border:1px solid var(--line);border-radius:6px;color:var(--fg);cursor:pointer" aria-label="Toggle theme">☀</button></nav></header>
+<main>
+<section id="summary">
+<div class="card who mono"><img src="foto.jpg" alt="Photo of Rahman" onerror="this.onerror=null;this.src='https://github.com/rahmandarmawan21.png'">
+<dl><dt>author</dt><dd>@rahmandarmawan21</dd><dt>status</dt><dd class="ok">● open to work</dd><dt>based in</dt><dd>Depok, ID</dd><dt>speaks</dt><dd>ID · EN</dd></dl></div>
+<span class="badge mono">✓ All checks passed</span>
+<p class="mono dim">Pipeline <b>#7</b> · triggered by <b>10+ years of experience</b> on <b>main</b></p>
+<h1>M Rahman Darmawan</h1>
+<p class="mono"><span class="badge" style="border-radius:4px;padding:2px 8px;margin:0">feat</span> automate it before release day - QA Automation Engineer</p>
+<p style="margin-top:12px">Hi, I’m Rahman, a QA engineer who automates web and mobile testing with Selenium, Appium and Katalon, backed by API and database testing across banking, e-commerce and more.</p>
+<div><a class="btn go" href="CV_rahman_darmawan_QA.pdf" download>⤓ Download CV</a><a class="btn" href="#pipeline">View pipeline</a></div>
+</section>
+<section class="stats">
+<div><span class="dim">Status</span><b class="ok">✓ Passed</b></div>
+<div><span class="dim">Total duration</span><b>10+ yrs</b></div>
+<div><span class="dim">Jobs</span><b>7 companies</b></div>
+<div><span class="dim">Currently at</span><b><span class="ok">●</span> Bank Saqu</b></div>
+</section>
+<section id="pipeline">
+<h2>Pipeline</h2>
+<p class="dim">7 jobs · 4 stages · click a job to view its log</p>
+<div class="card pipe mono"><p class="dim">career.yml · 2015 → now <a href="#pipeline" id="all" style="float:right">view all logs</a></p><div id="pipe"></div><div id="logs"></div></div>
+</section>
+<section id="matrix">
+<h2>Test matrix</h2>
+<p class="dim mono">all checks passing</p>
+<div class="matrix" id="mx"></div>
+</section>
+<section id="deploy">
+<div class="card">
+<p style="font-size:28px">🚀</p><p class="mono dim">environment: <b>your-team</b>, waiting for review</p>
+<h2>Ready to deploy Rahman to your team?</h2>
+<p>Need someone to build or maintain your test automation? Let’s talk.</p>
+<a class="btn go" href="mailto:rahman.drm21@gmail.com">Approve and email</a><a class="btn" href="https://www.linkedin.com/in/mrdarmawan21">LinkedIn</a><a class="btn" href="https://github.com/rahmandarmawan21">GitHub</a><button class="btn" id="copy">Copy email</button>
+</div>
+</section>
+<footer>© 2026 M Rahman Darmawan<br><span class="ok">✓</span> all checks passed</footer>
+</main>
+<script>
+const jobs=[
+['foundation','ksei','KSEI','Tester','Jun 2015 - Oct 2016',['Tested internal apps and databases','Maintained IBM RFT automation','Reproduced and reported bugs']],
+['foundation','danamon','Bank Danamon','Full Stack Developer','Apr 2017 - Jun 2018',['Developed the BDSM internal web app (JSP)','Built Oracle procedures and functions','Versioned code with GitKraken']],
+['automate','mandiri','Bank Mandiri','QA Engineer','May 2018 - Jun 2019',['Created, ran and maintained UFT scripts']],
+['automate','pawoon','Pawoon','QA Engineer','Jun 2019 - Oct 2021',['Automated web and mobile tests with Katalon','Ran smoke and regression tests']],
+['scale','bhinneka','Bhinneka.com','Test Engineer','Oct 2021 - Jul 2022',['Built Cucumber automation for web apps','Monitored production and reported issues']],
+['scale','efishery','eFishery','Test Engineer','Jul 2022 - Feb 2025',['Raised automation coverage from 50% to 70%','Automated test execution in Jenkins','Ran database testing and monitored production']],
+['current','saqu','Bank Saqu','QA Automation Engineer','Nov 2025 - Present',['Automate iOS and Android tests with Katalon','Manage scripts in GitLab (UAT)','Run regression before each release']]];
+const $=id=>document.getElementById(id);
+const el=(t,p,text,c)=>{const e=document.createElement(t);if(text)e.textContent=text;if(c)e.className=c;p.append(e);return e};
+const P=$('pipe'),L=$('logs');
+const show=list=>{L.textContent='';list.forEach(([st,id,co,role,when,log])=>{
+  el('h3',L,role);el('p',L,co+' · '+when,'dim');
+  const ul=el('ul',L,'','log');
+  ['$ run-job '+id,...log.map(x=>'✓ '+x),when.includes('Present')?'● Currently working here':'Job succeeded'].forEach(x=>el('li',ul,x));
+});document.querySelectorAll('.job[data-id]').forEach(b=>b.classList.toggle('on',list.length==1&&b.dataset.id==list[0][1]))};
+const link=(d,dash)=>P.insertAdjacentHTML('beforeend','<svg><path '+(dash?'stroke-dasharray="6 4" ':'')+'/><polygon/></svg>');
+['foundation','automate','scale','current'].forEach((st,i)=>{
+  if(i)link('M76 0C76 18 24 12 24 30',i==3);
+  el('p',P,st,'dim');const row=el('div',P,'','row');
+  jobs.filter(j=>j[0]==st).forEach(j=>{const b=el('button',row,j[2],'job');b.dataset.id=j[1];el('small',b,j[4]);b.onclick=()=>show([j])});
+  if(row.children.length>1)el('span',row,'','side');
+});
+const draw=()=>P.querySelectorAll('svg').forEach(v=>{
+  const box=v.getBoundingClientRect(),mid=b=>{const r=b.getBoundingClientRect();return r.left+r.width/2-box.left};
+  let p=v.previousElementSibling,n=v.nextElementSibling;
+  while(!p.classList.contains('row'))p=p.previousElementSibling;
+  while(!n.classList.contains('row'))n=n.nextElementSibling;
+  const x=mid(p.querySelector('.job:last-of-type')),y=mid(n.querySelector('.job'));
+  v.firstChild.setAttribute('d','M'+x+' 0C'+x+' 20 '+y+' 8 '+y+' 26');
+  v.lastChild.setAttribute('points',(y-5)+',25 '+(y+5)+',25 '+y+',33');
+});
+draw();addEventListener('resize',draw);document.fonts?.ready.then(draw);
+show([jobs[6]]);
+$('all').onclick=e=>{e.preventDefault();show([...jobs].reverse())};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const nodes=[...P.querySelectorAll('.job')];
+  const edges=[...P.querySelectorAll('.side,svg')];
+  nodes.forEach(n=>n.classList.add('wait'));
+  [...edges].forEach(e=>e.classList.add('off'));
+  new IntersectionObserver(async(en,ob)=>{
+    if(!en[0].isIntersecting)return;
+    ob.disconnect();
+    for(let i=0;i<nodes.length;i++){
+      const e=i&&edges[i-1];
+      if(e){e.classList.add('busy');e.classList.remove('off');await wait(500)}
+      nodes[i].classList.replace('wait','run');await wait(600);nodes[i].classList.remove('run');if(e)e.classList.remove('busy');
+    }
+  },{threshold:.2}).observe(P);
+}
+const badge=document.querySelector('#summary .badge'),stat=document.querySelector('.stats b');
+badge.classList.add('busy');stat.classList.add('busy');
+badge.textContent='◌ Running pipeline…';stat.textContent='◌ Running';
+setTimeout(()=>{badge.classList.remove('busy');stat.classList.remove('busy');badge.textContent='✓ All checks passed · open to work';stat.textContent='✓ Passed'},2500);
+$('theme').onclick=()=>document.documentElement.classList.toggle('light');
+Object.entries({
+'Testing expertise':'Automation,Manual,API,Database,Regression,Smoke,UAT',
+'Automation':'Katalon,Selenium,Appium,Cypress,Playwright,UFT,IBM RFT',
+'Tools and CI/CD':'Jenkins,Git,Postman,K6,Jira,PostgreSQL,DBeaver',
+'Languages and process':'Java,Python,Groovy,SQL,JavaScript,Agile,TDD,BDD'
+}).forEach(([k,v])=>{const c=el('details',$('mx'),'','card');c.open=true;const h=el('summary',c,k);el('small',h,v.split(',').length+' checks');v.split(',').forEach(x=>el('span',c,x))});
+$('copy').onclick=e=>navigator.clipboard.writeText('rahman.drm21@gmail.com').then(()=>e.target.textContent='Copied');
+</script>
+</body>
+</html>
